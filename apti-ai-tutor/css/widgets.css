@@ -1,0 +1,433 @@
+/* ============================================
+   APTI AI Tutor - Floating Widgets CSS
+   Chatbot Widget + WhatsApp Contact Button
+   ============================================ */
+
+/* ===== FLOATING WIDGETS CONTAINER ===== */
+.floating-widgets {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 14px;
+}
+
+/* ===== CHATBOT WIDGET ===== */
+.chatbot-toggle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 25px rgba(108, 59, 245, 0.4), 0 0 40px rgba(108, 59, 245, 0.15);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    z-index: 10;
+}
+
+.chatbot-toggle:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 8px 35px rgba(108, 59, 245, 0.5), 0 0 60px rgba(108, 59, 245, 0.2);
+}
+
+.chatbot-toggle svg {
+    width: 28px;
+    height: 28px;
+    fill: white;
+    transition: all 0.3s ease;
+}
+
+.chatbot-toggle.active svg {
+    transform: rotate(90deg) scale(0.9);
+}
+
+.chatbot-toggle .pulse-ring {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid var(--primary);
+    animation: chatPulse 2s ease-out infinite;
+}
+
+@keyframes chatPulse {
+    0% { transform: scale(1); opacity: 0.6; }
+    100% { transform: scale(1.6); opacity: 0; }
+}
+
+.chatbot-toggle .badge-count {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 22px;
+    height: 22px;
+    background: var(--danger);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: white;
+    border: 2px solid var(--dark);
+    animation: badgeBounce 2s ease infinite;
+}
+
+@keyframes badgeBounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+/* Chatbot Window */
+.chatbot-window {
+    position: absolute;
+    bottom: 75px;
+    right: 0;
+    width: 380px;
+    max-height: 520px;
+    background: rgba(14, 11, 30, 0.95);
+    backdrop-filter: blur(30px);
+    border: 1px solid rgba(108, 59, 245, 0.2);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 40px rgba(108, 59, 245, 0.1);
+    transform: scale(0.8) translateY(20px);
+    transform-origin: bottom right;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+}
+
+.chatbot-window.open {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Chatbot Header */
+.chatbot-header {
+    padding: 18px 20px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    overflow: hidden;
+}
+
+.chatbot-header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 100px;
+    height: 100px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+}
+
+.chatbot-header-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.chatbot-header-info {
+    flex: 1;
+}
+
+.chatbot-header-info h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: white;
+}
+
+.chatbot-header-info span {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.7);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.chatbot-header-info .online-dot {
+    width: 7px;
+    height: 7px;
+    background: #4ADE80;
+    border-radius: 50%;
+    display: inline-block;
+    animation: pulse 2s infinite;
+}
+
+.chatbot-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: white;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.chatbot-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: rotate(90deg);
+}
+
+/* Chatbot Messages */
+.chatbot-messages {
+    flex: 1;
+    padding: 18px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 300px;
+    max-height: 350px;
+}
+
+.chatbot-msg {
+    display: flex;
+    gap: 10px;
+    max-width: 85%;
+    animation: cbMsgIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes cbMsgIn {
+    from { opacity: 0; transform: translateY(12px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.chatbot-msg.bot { align-self: flex-start; }
+.chatbot-msg.user { align-self: flex-end; flex-direction: row-reverse; }
+
+.chatbot-msg-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+}
+
+.chatbot-msg.bot .chatbot-msg-avatar {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+}
+
+.chatbot-msg.user .chatbot-msg-avatar {
+    background: linear-gradient(135deg, var(--secondary), #EF4444);
+}
+
+.chatbot-msg-bubble {
+    padding: 12px 16px;
+    border-radius: 14px;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.chatbot-msg.bot .chatbot-msg-bubble {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom-left-radius: 4px;
+}
+
+.chatbot-msg.user .chatbot-msg-bubble {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    border-bottom-right-radius: 4px;
+}
+
+.chatbot-msg-time {
+    font-size: 0.65rem;
+    color: var(--gray-500);
+    margin-top: 4px;
+    padding: 0 4px;
+}
+
+/* Chatbot Quick Replies */
+.chatbot-quick-replies {
+    padding: 0 18px 12px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.chatbot-quick-btn {
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: rgba(108, 59, 245, 0.1);
+    border: 1px solid rgba(108, 59, 245, 0.2);
+    color: var(--gray-300);
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.chatbot-quick-btn:hover {
+    background: rgba(108, 59, 245, 0.2);
+    border-color: var(--primary);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Chatbot Input */
+.chatbot-input-area {
+    padding: 14px 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.chatbot-input {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 11px 16px;
+    color: white;
+    font-size: 0.85rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.chatbot-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 15px rgba(108, 59, 245, 0.1);
+}
+
+.chatbot-input::placeholder { color: var(--gray-500); }
+
+.chatbot-send {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    border: none;
+    color: white;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(108, 59, 245, 0.3);
+}
+
+.chatbot-send:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 20px rgba(108, 59, 245, 0.4);
+}
+
+/* ===== WHATSAPP BUTTON ===== */
+.whatsapp-btn {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #25D366;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 25px rgba(37, 211, 102, 0.35), 0 0 30px rgba(37, 211, 102, 0.1);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    text-decoration: none;
+}
+
+.whatsapp-btn:hover {
+    transform: scale(1.12) rotate(-5deg);
+    box-shadow: 0 8px 35px rgba(37, 211, 102, 0.5), 0 0 50px rgba(37, 211, 102, 0.15);
+}
+
+.whatsapp-btn img,
+.whatsapp-btn svg {
+    width: 30px;
+    height: 30px;
+}
+
+.whatsapp-btn .wa-tooltip {
+    position: absolute;
+    right: 70px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(14, 11, 30, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(37, 211, 102, 0.2);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+.whatsapp-btn .wa-tooltip::after {
+    content: '';
+    position: absolute;
+    right: -6px;
+    top: 50%;
+    transform: translateY(-50%) rotate(45deg);
+    width: 12px;
+    height: 12px;
+    background: rgba(14, 11, 30, 0.95);
+    border-right: 1px solid rgba(37, 211, 102, 0.2);
+    border-top: 1px solid rgba(37, 211, 102, 0.2);
+}
+
+.whatsapp-btn:hover .wa-tooltip {
+    opacity: 1;
+    visibility: visible;
+    right: 68px;
+}
+
+/* ===== RESPONSIVE WIDGETS ===== */
+@media (max-width: 768px) {
+    .floating-widgets {
+        bottom: 16px;
+        right: 16px;
+        gap: 10px;
+    }
+
+    .chatbot-window {
+        width: calc(100vw - 32px);
+        right: -8px;
+        max-height: 70vh;
+    }
+
+    .chatbot-toggle {
+        width: 54px;
+        height: 54px;
+    }
+
+    .whatsapp-btn {
+        width: 50px;
+        height: 50px;
+    }
+
+    .whatsapp-btn .wa-tooltip {
+        display: none;
+    }
+}

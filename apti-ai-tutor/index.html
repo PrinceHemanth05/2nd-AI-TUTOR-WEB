@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APTI AI Tutor — Learn Smarter with AI</title>
+    <meta name="description" content="Master aptitude, academics, and competitive exams with personalized AI-powered tutoring.">
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/widgets.css">
+</head>
+<body>
+
+    <!-- ===== GLOBAL BACKGROUND LAYERS ===== -->
+    <canvas id="bg-canvas"></canvas>
+    <div class="bg-gradient-overlay"></div>
+    <div class="grain-overlay"></div>
+    <div class="aurora-container">
+        <div class="aurora-ribbon"></div>
+        <div class="aurora-ribbon"></div>
+        <div class="aurora-ribbon"></div>
+    </div>
+    <div class="geo-shapes" id="geoShapes"></div>
+    <div class="light-trails" id="lightTrails"></div>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="nav-brand" onclick="showPage('home'); return false;">
+            <img src="images/logo.png" alt="APTI AI Tutor Logo" class="logo-img">
+            <span class="nav-brand-text">APTI AI Tutor</span>
+        </a>
+        <div class="nav-links">
+            <a href="#" class="active" data-page="home">Home</a>
+            <a href="#" data-page="subjects">Subjects</a>
+            <a href="#" data-page="chat">AI Tutor</a>
+            <a href="#" data-page="quiz">Quiz</a>
+            <a href="#" data-page="dashboard">Dashboard</a>
+        </div>
+        <div class="nav-actions">
+            <button class="btn btn-ghost">Log In</button>
+            <button class="btn btn-primary">Sign Up Free</button>
+            <button class="mobile-nav-toggle" onclick="toggleMobileNav()">☰</button>
+        </div>
+    </nav>
+
+    <!-- ===== HOME PAGE ===== -->
+    <div class="page active" id="page-home">
+        <section class="hero">
+            <div class="section-bg"><img src="images/bg-space.png" alt=""><div class="section-bg-overlay overlay-radial"></div></div>
+            <div class="glow-orb glow-orb-1" style="top:10%;left:5%"></div>
+            <div class="glow-orb glow-orb-2" style="top:60%;right:10%"></div>
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1>Learn Smarter with<br><span class="gradient-text">Your AI Tutor</span></h1>
+                    <p>Master aptitude, academics, and competitive exams with personalized AI-powered tutoring. Ask anything, practice smarter, and track your progress in real-time.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary btn-lg" onclick="showPage('chat')">🚀 Start Learning Free</button>
+                        <button class="btn btn-secondary btn-lg" onclick="showPage('subjects')">📚 Browse Subjects</button>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item"><div class="stat-number counter" data-target="50000">0</div><div class="stat-label">Students</div></div>
+                        <div class="stat-item"><div class="stat-number counter" data-target="500">0</div><div class="stat-label">Topics</div></div>
+                        <div class="stat-item"><div class="stat-number counter" data-target="10000">0</div><div class="stat-label">Questions</div></div>
+                        <div class="stat-item"><div class="stat-number">4.9★</div><div class="stat-label">Rating</div></div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-3d-container tilt-card">
+                        <div class="hero-image-glow"></div>
+                        <div class="hero-image-wrapper"><img src="images/hero-illustration.png" alt="APTI AI Tutor"></div>
+                        <div class="floating-badge-3d top-right"><div class="badge-icon-3d green">✓</div><span>Answer Verified</span></div>
+                        <div class="floating-badge-3d bottom-left"><div class="badge-icon-3d orange">🔥</div><span>7 Day Streak!</span></div>
+                        <div class="floating-badge-3d mid-right"><div class="badge-icon-3d blue">⚡</div><span>AI Powered</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="wave-divider">
+            <svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,40 C180,80 360,0 540,40 C720,80 900,0 1080,40 C1260,80 1440,0 1440,40 L1440,80 L0,80 Z" fill="rgba(14,11,30,0.5)"/><path d="M1440,40 C1620,80 1800,0 1980,40 C2160,80 2340,0 2520,40 C2700,80 2880,0 2880,40 L2880,80 L1440,80 Z" fill="rgba(14,11,30,0.5)"/></svg>
+            <svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,50 C240,10 480,70 720,40 C960,10 1200,70 1440,40 L1440,80 L0,80 Z" fill="rgba(14,11,30,0.3)"/><path d="M1440,50 C1680,10 1920,70 2160,40 C2400,10 2640,70 2880,40 L2880,80 L1440,80 Z" fill="rgba(14,11,30,0.3)"/></svg>
+        </div>
+
+        <!-- Features -->
+        <section class="section">
+            <div class="section-bg"><img src="images/bg-mesh-gradient.png" alt=""><div class="section-bg-overlay overlay-dark"></div></div>
+            <div class="animated-grid"></div>
+            <div class="section-header reveal"><div class="badge">✨ Features</div><h2>Everything You Need to <span class="highlight">Excel</span></h2><p>Powerful AI tools designed to make your learning journey effective and enjoyable</p></div>
+            <div class="features-grid">
+                <div class="feature-card-3d reveal delay-1"><div class="feature-card tilt-card"><div class="feature-icon purple">🤖</div><h3>AI Conversational Tutor</h3><p>Ask questions in natural language and get step-by-step explanations tailored to your level</p></div></div>
+                <div class="feature-card-3d reveal delay-2"><div class="feature-card tilt-card"><div class="feature-icon blue">📝</div><h3>Adaptive Quizzes</h3><p>AI-generated quizzes that adapt to your performance, getting harder as you improve</p></div></div>
+                <div class="feature-card-3d reveal delay-3"><div class="feature-card tilt-card"><div class="feature-icon green">📊</div><h3>Progress Analytics</h3><p>Detailed dashboards showing your strengths, weaknesses, and improvement over time</p></div></div>
+                <div class="feature-card-3d reveal delay-4"><div class="feature-card tilt-card"><div class="feature-icon orange">🎯</div><h3>Personalized Paths</h3><p>Custom study plans based on your goals, pace, and exam preparation timeline</p></div></div>
+                <div class="feature-card-3d reveal delay-5"><div class="feature-card tilt-card"><div class="feature-icon pink">🏆</div><h3>Gamification</h3><p>Earn XP, badges, and climb leaderboards as you learn. Stay motivated every day!</p></div></div>
+                <div class="feature-card-3d reveal delay-6"><div class="feature-card tilt-card"><div class="feature-icon cyan">📖</div><h3>Smart Notes & Cards</h3><p>AI-generated flashcards and summary notes for quick revision before exams</p></div></div>
+            </div>
+        </section>
+
+        <!-- Visual Showcase: AI Brain -->
+        <section class="section">
+            <div class="section-bg"><img src="images/bg-circuit.png" alt=""><div class="section-bg-overlay overlay-gradient"></div></div>
+            <div class="morph-blob" style="width:400px;height:400px;background:var(--primary);top:20%;left:-5%"></div>
+            <div class="visual-row">
+                <div class="visual-image-3d reveal-left"><div class="visual-image-inner tilt-card"><img src="images/ai-brain.png" alt="AI Brain"></div></div>
+                <div class="visual-text reveal-right"><h3>Powered by <span class="highlight">Advanced AI</span></h3><p>Our AI tutor understands context, remembers your progress, and adapts explanations to your unique learning style.</p><ul class="feature-list"><li><span class="check">✓</span> Natural language understanding</li><li><span class="check">✓</span> Step-by-step problem solving</li><li><span class="check">✓</span> Context-aware conversations</li><li><span class="check">✓</span> Multi-language support</li><li><span class="check">✓</span> Socratic teaching method</li></ul></div>
+            </div>
+        </section>
+
+        <!-- Visual Showcase: Subjects -->
+        <section class="section">
+            <div class="section-bg"><img src="images/bg-abstract-waves.png" alt=""><div class="section-bg-overlay overlay-dark"></div></div>
+            <div class="morph-blob" style="width:350px;height:350px;background:var(--accent);top:30%;right:-5%;animation-delay:-5s"></div>
+            <div class="visual-row reverse">
+                <div class="visual-image-3d reveal-right"><div class="visual-image-inner tilt-card"><img src="images/study-subjects.png" alt="Subjects"></div></div>
+                <div class="visual-text reveal-left"><h3>Comprehensive <span class="highlight">Subject Library</span></h3><p>From quantitative aptitude to programming — we cover everything you need to succeed.</p><ul class="feature-list"><li><span class="check">✓</span> 500+ topics across 9 subjects</li><li><span class="check">✓</span> Aligned with Indian competitive exams</li><li><span class="check">✓</span> CAT, GATE, GRE, JEE preparation</li><li><span class="check">✓</span> Campus placement aptitude prep</li><li><span class="check">✓</span> Programming & DSA mastery</li></ul></div>
+            </div>
+        </section>
+
+        <!-- Visual Showcase: Success -->
+        <section class="section">
+            <div class="section-bg"><img src="images/bg-gradient-orbs.png" alt=""><div class="section-bg-overlay overlay-dark"></div></div>
+            <div class="morph-blob" style="width:300px;height:300px;background:var(--secondary);bottom:10%;left:10%;animation-delay:-10s"></div>
+            <div class="visual-row">
+                <div class="visual-image-3d reveal-left"><div class="visual-image-inner tilt-card"><img src="images/student-success.png" alt="Success"></div></div>
+                <div class="visual-text reveal-right"><h3>Join <span class="highlight">50,000+ Successful</span> Students</h3><p>Students using APTI AI Tutor consistently outperform their peers.</p><ul class="feature-list"><li><span class="check">✓</span> 85% improvement in test scores</li><li><span class="check">✓</span> 3x faster concept understanding</li><li><span class="check">✓</span> Personalized weak area targeting</li><li><span class="check">✓</span> Real-time performance tracking</li></ul></div>
+            </div>
+        </section>
+
+        <!-- Subjects Grid -->
+        <section class="section">
+            <div class="section-bg"><img src="images/bg-grid-tech.png" alt=""><div class="section-bg-overlay overlay-dark"></div></div>
+            <div class="section-header reveal"><div class="badge">📚 Subjects</div><h2>Explore Our <span class="highlight">Subjects</span></h2><p>Master every topic with AI-powered explanations and adaptive practice</p></div>
+            <div class="subjects-grid-3d">
+                <div class="subject-card-3d reveal delay-1"><div class="subject-card tilt-card" onclick="showPage('chat')"><span class="subject-emoji">🔢</span><h4>Quantitative Aptitude</h4><div class="topic-count">45+ Topics</div></div></div>
+                <div class="subject-card-3d reveal delay-2"><div class="subject-card tilt-card" onclick="showPage('chat')"><span class="subject-emoji">🧩</span><h4>Logical Reasoning</h4><div class="topic-count">38+ Topics</div></div></div>
+                <div class="subject-card-3d reveal delay-3"><div class="subject-card tilt-card" onclick="showPage('chat')"><span class="subject-emoji">📖</span><h4>Verbal Ability</h4><div class="topic-count">32+ Topics</div></div></div>
+                <div class="subject-card-3d reveal delay-4"><div class="subject-card tilt-card" onclick="showPage('chat')"><span class="subject-emoji">📈</span><h4>Data Interpretation</h4><div class="topic-count">20+ Topics</div></div></div>
+                <div class="subject-card-3d reveal delay-5"><div class="subject-card tilt-card" onclick="showPage('chat')"><span class="subject-emoji">💻</span><h4>Programming</h4><div class="topic-count">55+ Topics</div></div></div>
+                <div class="subject-card-3d reveal delay-6"><div class="subject-card tilt-card" onclick="showPage('chat')"><span class="subject-emoji">📐</span><h4>Mathematics</h4><div class="topic-count">60+ Topics</div></div></div>
+                <div class="subject-card-3d reveal delay-7"><div class="subject-card tilt-card" onclick="showPage('chat')"><span class="subject-emoji">⚗️</span><h4>Science</h4><div class="topic-count">48+ Topics</div></div></div>
+                <div class="subject-card-3d reveal delay-8"><div class="subject-card tilt-card" onclick="showPage('chat')"><span class="subject-emoji">🧠</span><h4>DSA</h4><div class="topic-count">40+ Topics</div></div></div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="section">
+            <div class="section-bg"><img src="images/bg-mesh-gradient.png" alt=""><div class="section-bg-overlay overlay-dark"></div></div>
+            <div class="section-header reveal"><div class="badge">💬 Reviews</div><h2>What Students <span class="highlight">Say</span></h2><p>Join thousands of students who are already learning smarter</p></div>
+            <div class="testimonials-container">
+                <div class="testimonial-card reveal delay-1 tilt-card"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"APTI AI Tutor helped me crack my campus placement! The adaptive quizzes were exactly what I needed."</p><div class="testimonial-author"><div class="testimonial-avatar">PR</div><div><div class="testimonial-name">Priya R.</div><div class="testimonial-role">B.Tech CSE, placed at TCS</div></div></div></div>
+                <div class="testimonial-card reveal delay-2 tilt-card"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"The AI explains concepts so clearly! It's like having a patient tutor available 24/7."</p><div class="testimonial-author"><div class="testimonial-avatar">AK</div><div><div class="testimonial-name">Arjun K.</div><div class="testimonial-role">Class 12, JEE Aspirant</div></div></div></div>
+                <div class="testimonial-card reveal delay-3 tilt-card"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"I love the gamification! The streaks and badges keep me motivated every single day."</p><div class="testimonial-author"><div class="testimonial-avatar">SM</div><div><div class="testimonial-name">Sneha M.</div><div class="testimonial-role">MBA Aspirant, CAT Prep</div></div></div></div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta-section">
+            <div class="section-bg"><img src="images/bg-space.png" alt=""><div class="section-bg-overlay overlay-radial"></div></div>
+            <div class="glow-orb glow-orb-1" style="top:20%;left:30%"></div>
+            <h2 class="reveal">Ready to Start <span class="gradient-text" style="background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent">Learning?</span></h2>
+            <p class="reveal delay-1">Join 50,000+ students already using APTI AI Tutor. Start for free, upgrade when you're ready.</p>
+            <div class="cta-buttons reveal delay-2"><button class="btn-white" onclick="showPage('chat')">🚀 Get Started Free</button><button class="btn-outline-white" onclick="showPage('subjects')">View All Subjects</button></div>
+        </section>
+    </div>
+
+    <!-- ===== SUBJECTS PAGE ===== -->
+    <div class="page" id="page-subjects">
+        <section class="section" style="padding-top:130px">
+            <div class="section-bg"><img src="images/bg-abstract-waves.png" alt=""><div class="section-bg-overlay overlay-dark"></div></div>
+            <div class="section-header reveal"><div class="badge">📚 All Subjects</div><h2>Choose Your <span class="highlight">Learning Path</span></h2><p>Select a subject to start learning with AI-powered explanations</p></div>
+            <div style="max-width:700px;margin:0 auto 3rem;perspective:1000px" class="reveal-scale"><div class="visual-image-inner tilt-card" style="border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-3d)"><img src="images/study-subjects.png" alt="Subjects" style="width:100%;display:block"></div></div>
+            <div class="subjects-grid-3d" style="grid-template-columns:repeat(3,1fr)">
+                <div class="subject-card-3d reveal delay-1"><div class="subject-card tilt-card" onclick="showPage('chat')"><span class="subject-emoji">🔢</span><h4>Quantitative Aptitude</h4><div class="topic-count">Number System, Percentages, Profit & Loss, Time & Work...</div></div></div>
+                <div class="subject-card-3d reveal delay-2"><div class="subject-card tilt-card" onclick="showPage('chat')"><span class="subject-emoji">🧩</span><h4>Logical Reasoning</h4><div class="topic-count">Syllogisms, Puzzles, Coding-Decoding, Blood Relations...</div></div></div>
+                <div class="subject-card-3d reveal delay-3"><div class="subject-card tilt-card" onclick="showPage('chat')"><span class="subject-emoji">📖</span><h4>Verbal Ability</h4><div class="topic-count">Grammar, Vocabulary, Reading Comprehension, Para Jumbles...</div></div></div>
+                <div class="subject-card-3d reveal delay-4"><div class="subject-card tilt-card" onclick="showPage('chat')"><span class="subject-emoji">📈</span><h4>Data Interpretation</h4><div class="topic-count">Tables, Bar Graphs, Pie Charts, Line Graphs, Caselets...</div></div></div>
+                <div class="subject-card-3d reveal delay-5"><div class="subject-card tilt-card" onclick="showPage('chat')"><span class="subject-emoji">💻</span><h4>Programming</h4><div class="topic-count">Python, Java, C++, JavaScript, SQL, OOP, Design Patterns...</div></div></div>
+                <div class="subject-card-3d reveal delay-6"><div class="subject-card tilt-card" onclick="showPage('chat')"><span class="subject-emoji">🧠</span><h4>DSA</h4><div class="topic-count">Arrays, Linked Lists, Trees, Graphs, Sorting, DP, Greedy...</div></div></div>
+                <div class="subject-card-3d reveal delay-7"><div class="subject-card tilt-card" onclick="showPage('chat')"><span class="subject-emoji">📐</span><h4>Mathematics</h4><div class="topic-count">Calculus, Linear Algebra, Probability, Statistics...</div></div></div>
+                <div class="subject-card-3d reveal delay-8"><div class="subject-card tilt-card" onclick="showPage('chat')"><span class="subject-emoji">⚗️</span><h4>Physics</h4><div class="topic-count">Mechanics, Thermodynamics, Optics, Electromagnetism...</div></div></div>
+                <div class="subject-card-3d reveal delay-1"><div class="subject-card tilt-card" onclick="showPage('chat')"><span class="subject-emoji">🧪</span><h4>Chemistry</h4><div class="topic-count">Organic, Inorganic, Physical Chemistry, Bonding...</div></div></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ===== AI CHAT PAGE ===== -->
+    <div class="page" id="page-chat">
+        <section class="section chat-section" style="padding-top:120px;min-height:100vh">
+            <div class="section-bg"><img src="images/bg-circuit.png" alt=""><div class="section-bg-overlay overlay-dark"></div></div>
+            <div class="morph-blob" style="width:300px;height:300px;background:var(--primary);top:15%;right:5%"></div>
+            <div class="section-header reveal"><div class="badge">🤖 AI Tutor</div><h2>Ask Me <span class="highlight">Anything!</span></h2><p>Type your question and I'll explain it step by step</p></div>
+            <div style="max-width:180px;margin:0 auto 2rem;perspective:800px" class="reveal-scale"><div class="tilt-card" style="animation:hero3dFloat 5s ease-in-out infinite"><img src="images/ai-brain.png" alt="AI Brain" style="width:100%;border-radius:50%;box-shadow:0 0 80px rgba(108,59,245,0.4)"></div></div>
+            <div class="chat-demo-container reveal">
+                <div class="chat-window">
+                    <div class="chat-window-header"><div class="status-dot"></div><span>APTI AI Tutor — Online</span></div>
+                    <div class="chat-messages" id="chatMessages"><div class="chat-msg ai"><div class="chat-msg-avatar">🤖</div><div class="chat-msg-content">Hello! 👋 I'm your APTI AI Tutor. I can help you with:<br><br>📐 <b>Quantitative Aptitude</b><br>🧩 <b>Logical Reasoning</b><br>📖 <b>Verbal Ability</b><br>💻 <b>Programming & DSA</b><br><br>What would you like to learn today?</div></div></div>
+                    <div class="chat-input-area"><input type="text" class="chat-input" id="chatInput" placeholder="Type your question here..."><button class="chat-send-btn" onclick="sendMessage()">➤</button></div>
+                </div>
+                <div class="chat-suggestions">
+                    <button class="chat-suggestion-btn" onclick="askSuggestion('Explain percentages with examples')">💡 Percentages</button>
+                    <button class="chat-suggestion-btn" onclick="askSuggestion('What is binary search?')">💡 Binary Search</button>
+                    <button class="chat-suggestion-btn" onclick="askSuggestion('Solve: If 3x + 7 = 22, find x')">💡 Algebra</button>
+                    <button class="chat-suggestion-btn" onclick="askSuggestion('Explain syllogism with examples')">💡 Syllogism</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ===== QUIZ PAGE ===== -->
+    <div class="page" id="page-quiz">
+        <section class="section" style="padding-top:120px;min-height:100vh">
+            <div class="section-bg"><img src="images/bg-grid-tech.png" alt=""><div class="section-bg-overlay overlay-dark"></div></div>
+            <div class="section-header reveal"><div class="badge">📝 Quiz Time</div><h2>Test Your <span class="highlight">Knowledge</span></h2><p>Answer the questions and get instant feedback with explanations</p></div>
+            <div style="max-width:380px;margin:0 auto 2.5rem;perspective:800px" class="reveal-scale"><div class="tilt-card"><img src="images/quiz-3d.png" alt="Quiz" style="width:100%;border-radius:var(--radius-lg);box-shadow:var(--shadow-3d)"></div></div>
+            <div class="quiz-demo reveal">
+                <div class="quiz-header"><h3>Quantitative Aptitude — Speed & Distance</h3><p>5 Questions • Medium Difficulty</p><div class="quiz-progress"><div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizProgressFill" style="width:20%"></div></div><div class="quiz-progress-text" id="quizProgressText">1 / 5</div></div></div>
+                <div class="quiz-body" id="quizBody"></div>
+                <div class="quiz-footer"><span id="quizScore" style="font-size:0.9rem;color:var(--gray-400)">Score: 0/0</span><button class="btn btn-primary" id="quizNextBtn" onclick="nextQuestion()" disabled>Next Question →</button></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ===== DASHBOARD PAGE ===== -->
+    <div class="page" id="page-dashboard">
+        <section class="section" style="padding-top:120px;min-height:100vh">
+            <div class="section-bg"><img src="images/bg-space.png" alt=""><div class="section-bg-overlay overlay-dark"></div></div>
+            <div class="section-header reveal"><div class="badge">📊 Dashboard</div><h2>Your <span class="highlight">Progress</span> Overview</h2><p>Track your learning journey with detailed analytics</p></div>
+            <div style="max-width:480px;margin:0 auto 2.5rem;perspective:800px" class="reveal-scale"><div class="tilt-card"><img src="images/dashboard-3d.png" alt="Dashboard" style="width:100%;border-radius:var(--radius-lg);box-shadow:var(--shadow-3d)"></div></div>
+            <div class="dashboard-preview reveal">
+                <div class="dashboard-top"><div class="dashboard-greeting"><h3>👋 Welcome back, Student!</h3><p>Here's your learning progress overview</p></div><div class="streak-badge">🔥 <span>12 Day Streak</span></div></div>
+                <div class="dashboard-stats">
+                    <div class="dash-stat-card tilt-card"><div class="stat-icon" style="background:rgba(108,59,245,0.15)">📚</div><div class="stat-value">24</div><div class="stat-label">Topics Completed</div></div>
+                    <div class="dash-stat-card tilt-card"><div class="stat-icon" style="background:rgba(16,185,129,0.15)">✅</div><div class="stat-value">156</div><div class="stat-label">Questions Solved</div></div>
+                    <div class="dash-stat-card tilt-card"><div class="stat-icon" style="background:rgba(249,115,22,0.15)">⏱️</div><div class="stat-value">32h</div><div class="stat-label">Study Time</div></div>
+                    <div class="dash-stat-card tilt-card"><div class="stat-icon" style="background:rgba(236,72,153,0.15)">🏆</div><div class="stat-value">8</div><div class="stat-label">Badges Earned</div></div>
+                </div>
+                <div class="dashboard-bottom">
+                    <div class="progress-card"><h4>📊 Topic Mastery</h4>
+                        <div class="progress-item"><span class="progress-item-label">Percentages</span><div class="progress-bar"><div class="progress-fill purple" style="width:85%"></div></div><span class="progress-percent">85%</span></div>
+                        <div class="progress-item"><span class="progress-item-label">Time & Work</span><div class="progress-bar"><div class="progress-fill blue" style="width:72%"></div></div><span class="progress-percent">72%</span></div>
+                        <div class="progress-item"><span class="progress-item-label">Logical Puzzles</span><div class="progress-bar"><div class="progress-fill green" style="width:60%"></div></div><span class="progress-percent">60%</span></div>
+                        <div class="progress-item"><span class="progress-item-label">Data Structures</span><div class="progress-bar"><div class="progress-fill orange" style="width:45%"></div></div><span class="progress-percent">45%</span></div>
+                        <div class="progress-item"><span class="progress-item-label">Verbal Ability</span><div class="progress-bar"><div class="progress-fill purple" style="width:90%"></div></div><span class="progress-percent">90%</span></div>
+                    </div>
+                    <div class="activity-card"><h4>🕐 Recent Activity</h4>
+                        <div class="activity-item"><div class="activity-dot" style="background:var(--success)"></div><span class="activity-item-text">Completed "Profit & Loss" quiz</span><span class="activity-item-time">2h ago</span></div>
+                        <div class="activity-item"><div class="activity-dot" style="background:var(--primary)"></div><span class="activity-item-text">Studied "Binary Trees" topic</span><span class="activity-item-time">5h ago</span></div>
+                        <div class="activity-item"><div class="activity-dot" style="background:var(--secondary)"></div><span class="activity-item-text">Earned "Speed Solver" badge</span><span class="activity-item-time">1d ago</span></div>
+                        <div class="activity-item"><div class="activity-dot" style="background:var(--accent)"></div><span class="activity-item-text">Asked AI about "Syllogisms"</span><span class="activity-item-time">1d ago</span></div>
+                        <div class="activity-item"><div class="activity-dot" style="background:var(--success)"></div><span class="activity-item-text">Scored 90% on DI mock test</span><span class="activity-item-time">2d ago</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand"><h3><img src="images/logo.png" alt="APTI" style="width:28px;height:28px;border-radius:6px;vertical-align:middle;margin-right:8px">APTI AI Tutor</h3><p>Empowering students with AI-powered personalized learning. Master aptitude, academics, and competitive exams.</p></div>
+            <div class="footer-col"><h4>Platform</h4><ul><li><a href="#" onclick="showPage('subjects');return false">Subjects</a></li><li><a href="#" onclick="showPage('chat');return false">AI Tutor</a></li><li><a href="#" onclick="showPage('quiz');return false">Quizzes</a></li><li><a href="#" onclick="showPage('dashboard');return false">Dashboard</a></li></ul></div>
+            <div class="footer-col"><h4>Resources</h4><ul><li><a href="#">Blog</a></li><li><a href="#">Study Guides</a></li><li><a href="#">Formula Sheets</a></li><li><a href="#">Exam Tips</a></li></ul></div>
+            <div class="footer-col"><h4>Company</h4><ul><li><a href="#">About Us</a></li><li><a href="#">Careers</a></li><li><a href="#">Contact</a></li><li><a href="#">Privacy Policy</a></li></ul></div>
+        </div>
+        <div class="footer-bottom"><span>© 2026 APTI AI Tutor. All rights reserved.</span><span>Made with ❤️ in India</span></div>
+    </footer>
+
+    <!-- ===== FLOATING WIDGETS (Chatbot + WhatsApp) ===== -->
+    <div class="floating-widgets">
+        <!-- Chatbot Widget -->
+        <div style="position:relative">
+            <div class="chatbot-window" id="chatbotWindow">
+                <div class="chatbot-header">
+                    <img src="images/logo.png" alt="APTI" class="chatbot-header-avatar">
+                    <div class="chatbot-header-info">
+                        <h4>APTI AI Assistant</h4>
+                        <span><span class="online-dot"></span> Online now</span>
+                    </div>
+                    <button class="chatbot-close" onclick="closeChatbot()">✕</button>
+                </div>
+                <div class="chatbot-messages" id="chatbotMessages">
+                    <div class="chatbot-msg bot">
+                        <div class="chatbot-msg-avatar">🤖</div>
+                        <div>
+                            <div class="chatbot-msg-bubble">Hi there! 👋 I'm the APTI AI Assistant. How can I help you today?<br><br>Ask me about courses, pricing, aptitude help, or anything else!</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="chatbot-quick-replies">
+                    <button class="chatbot-quick-btn" onclick="chatbotQuickReply('Tell me about pricing')">💰 Pricing</button>
+                    <button class="chatbot-quick-btn" onclick="chatbotQuickReply('What exams do you cover?')">📝 Exams</button>
+                    <button class="chatbot-quick-btn" onclick="chatbotQuickReply('Help me with percentages')">📐 Math Help</button>
+                </div>
+                <div class="chatbot-input-area">
+                    <input type="text" class="chatbot-input" id="chatbotInput" placeholder="Type a message...">
+                    <button class="chatbot-send" onclick="sendChatbotMsg()">➤</button>
+                </div>
+            </div>
+            <button class="chatbot-toggle" id="chatbotToggle" onclick="toggleChatbot()" aria-label="Open Chat">
+                <span class="pulse-ring"></span>
+                <span class="badge-count">1</span>
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
+            </button>
+        </div>
+
+        <!-- WhatsApp Contact Button -->
+        <a href="#" class="whatsapp-btn" onclick="openWhatsApp(); return false;" aria-label="Contact on WhatsApp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="30" height="30"><path fill="#fff" d="M4.868 43.367l2.694-9.835C5.9 30.59 5.026 27.324 5.026 23.977 5.027 13.514 13.544 5.001 24.014 5c5.079 0 9.853 1.979 13.438 5.567 3.584 3.588 5.558 8.36 5.556 13.439-.002 10.466-8.521 18.98-18.99 18.98h-.002c-3.176-.001-6.3-.791-9.074-2.292l-.65-.354-9.423 2.727z"/><path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.174.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.002-5.45 4.437-9.884 9.889-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305 1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            <span class="wa-tooltip">Chat on WhatsApp</span>
+        </a>
+    </div>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script src="js/main.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/quiz.js"></script>
+</body>
+</html>
